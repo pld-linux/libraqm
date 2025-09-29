@@ -9,16 +9,17 @@
 Summary:	Library for complex text layout
 Summary(pl.UTF-8):	Biblioteka do skomplikowanego układu tekstu
 Name:		libraqm
-Version:	0.10.2
+Version:	0.10.3
 Release:	1
 License:	MIT
 Group:		Libraries
 #Source0Download: https://github.com/HOST-Oman/libraqm/releases
 Source0:	https://github.com/HOST-Oman/libraqm/releases/download/v%{version}/raqm-%{version}.tar.xz
-# Source0-md5:	ad99436e043caebbee6392a530c86d8e
+# Source0-md5:	442412a99da9258992504e415c2dd1fe
 URL:		https://github.com/HOST-Oman/libraqm
 # pkgconfig(freetype2) >= 24.0.18
 BuildRequires:	freetype-devel >= 1:2.11.0
+# or sheenbidi >= 2.9 (with -Dsheenbidi=true)
 BuildRequires:	fribidi-devel >= %{fribidi_ver}
 %{?with_tests:BuildRequires:	glib2-devel >= 2.0}
 %if %{with tests} && %(locale -a | grep -q '^C\.utf8$'; echo $?)
@@ -34,6 +35,9 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 Requires:	fribidi >= %{fribidi_ver}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
+
+# breaks tests
+%define		filterout_cpp	-DNDEBUG
 
 %description
 Raqm is a small library that encapsulates the logic for complex text
@@ -120,11 +124,11 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING NEWS README.md
 %attr(755,root,root) %{_libdir}/libraqm.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libraqm.so.0
+%ghost %{_libdir}/libraqm.so.0
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libraqm.so
+%{_libdir}/libraqm.so
 %{_includedir}/raqm.h
 %{_includedir}/raqm-version.h
 %{_pkgconfigdir}/raqm.pc
