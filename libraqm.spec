@@ -9,13 +9,13 @@
 Summary:	Library for complex text layout
 Summary(pl.UTF-8):	Biblioteka do skomplikowanego układu tekstu
 Name:		libraqm
-Version:	0.10.3
+Version:	0.11.0
 Release:	1
 License:	MIT
 Group:		Libraries
 #Source0Download: https://github.com/HOST-Oman/libraqm/releases
 Source0:	https://github.com/HOST-Oman/libraqm/releases/download/v%{version}/raqm-%{version}.tar.xz
-# Source0-md5:	442412a99da9258992504e415c2dd1fe
+# Source0-md5:	f3705657e050a7f56a97101cadf4299b
 URL:		https://github.com/HOST-Oman/libraqm
 # pkgconfig(freetype2) >= 24.0.18
 BuildRequires:	freetype-devel >= 1:2.11.0
@@ -100,7 +100,8 @@ Dokumentacja API biblioteki Raqm.
 
 %build
 %meson \
-	-Ddocs=true
+	-Ddocs=true \
+	-Dtests=%{__true_false tests}
 
 %meson_build
 
